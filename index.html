@@ -134,7 +134,10 @@
       line-height: 1.55;
     }
 
-    /* Top Sticky Header */
+    /* Top Sticky Header (unpins on mobile so content has full screen) */
+    @media (max-width: 768px) {
+      header { position: relative !important; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -12426,9 +12429,14 @@ Sign-off: Registered Behavior Technician (RBT)`;
     window.addEventListener('scroll', () => {
       const header = document.querySelector('header');
       if (!header) return;
-      if (window.scrollY > 40) {
+      // Unpinned on mobile (<= 768px) and hysteresis on desktop to prevent sticky scroll-flicker
+      if (window.innerWidth <= 768) {
+        header.classList.remove('header-compact');
+        return;
+      }
+      if (window.scrollY > 120) {
         header.classList.add('header-compact');
-      } else {
+      } else if (window.scrollY < 20) {
         header.classList.remove('header-compact');
       }
     }, { passive: true });
